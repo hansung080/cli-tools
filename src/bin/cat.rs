@@ -15,7 +15,7 @@ fn main() {
 #[derive(Parser, Debug)]
 #[command(name = "cat", version = "0.1.0 (clap-derive)", author, about)]
 struct Args {
-    /// Files to read and print to the standard output, a dash (-) or absence represents the standard input
+    /// Files to read and print to the standard output, a single dash (-) or absence denotes the standard input
     #[arg(value_name = "FILES", default_value = "-")]
     filenames: Vec<String>,
 
@@ -39,7 +39,7 @@ impl Build for Args {
                     .value_name("FILES")
                     .default_value("-")
                     .num_args(0..)
-                    .help("Files to read and print to the standard output, a dash (-) or absence represents the standard input"),
+                    .help("Files to read and print to the standard output, a single dash (-) or absence denotes the standard input"),
             )
             .arg(
                 Arg::new("number")
